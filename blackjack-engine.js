@@ -98,6 +98,14 @@ class BlackjackEngine {
       return;
     }
     if(dBJ || pBJ.some(x=>x)){
+      if(!this.v.holeCard && pBJ.some(x=>x)){
+        // European no-hole-card: if the player has blackjack, the dealer draws
+        // a second card only when the upcard can make blackjack (A or 10-value).
+        const up=this.dealerHand[0].rank;
+        if(up==='A'||['10','J','Q','K'].includes(up)) this.dealerHand.push(this.draw());
+        this.settleBlackjacks(handValue(this.dealerHand).blackjack, pBJ);
+        return;
+      }
       this.settleBlackjacks(dBJ, pBJ);
       return;
     }
@@ -141,6 +149,7 @@ class BlackjackEngine {
   currentHand(){ return this.playerHands[this.activeHand]; }
   canDouble(h){
     if(h.cards.length!==2||h.doubled) return false;
+    if(h.split && !this.v.das) return false;
     if(this.v.freeBet && [9,10,11].includes(handValue(h.cards).total) && !h.split) return true; // free double
     return this.bankroll>=h.bet;
   }
@@ -188,7 +197,7 @@ class BlackjackEngine {
   }
   playerSurrender(){
     const h=this.currentHand();
-    if(!this.v.surrender||h.cards.length!==2) return;
+    if(!this.v.surrender||h.cards.length!==2||h.split||h.doubled) return;
     h.surrendered=true; h.done=true; h.result='surrender';
     this.bankroll+=h.bet/2;
     this.nextHand();
@@ -211,7 +220,7 @@ class BlackjackEngine {
         dv=handValue(this.dealerHand);
         if(dv.total>21) break;
         if(dv.total>17) break;
-        if(dv.total===17 && (!dv.soft || !this.v.s17)) break; // S17: stand all 17; H17: hit soft 17
+        if(dv.total===17 && (!dv.soft || this.v.s17)) break; // S17: stand all 17; H17: hit soft 17
         this.dealerHand.push(this.draw());
       }
     }
