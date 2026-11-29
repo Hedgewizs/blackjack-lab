@@ -99,7 +99,7 @@ function newsletterHTML(){
 }
 function footerHTML(){
   return newsletterHTML()+`<footer class="site"><div class="wrap">
-    <p>${t('footer_labs')}<a href="https://hedgewizs.github.io/thecasinocruiser/labs.html">🎲 Labs hub</a> · <a href="https://hedgewizs.github.io/craps-lab/">Craps Lab</a> · <a href="https://hedgewizs.github.io/baccarat-lab/">Baccarat Lab</a> · <a href="https://hedgewizs.github.io/roulette-lab/">Roulette Lab</a></p>
+    <p>${t('footer_labs')}<a href="https://hedgewizs.github.io/thecasinocruiser/labs.html">🎲 Labs hub</a> · <a href="https://hedgewizs.github.io/craps-lab/">Craps Lab</a> · <a href="https://hedgewizs.github.io/baccarat-lab/">Baccarat Lab</a> · <a href="https://hedgewizs.github.io/roulette-lab/">Roulette Lab</a> · <a href="https://hedgewizs.github.io/videopoker-lab/">Video Poker Lab</a> · <a href="https://hedgewizs.github.io/slots-lab/">Slots Lab</a></p>
     <p data-i18n="footer_by">${t('footer_by')}</p>
     <p class="muted" style="font-size:.78rem">Blackjack Lab · ${t('disclosure')}</p>
   </div></footer>
